@@ -220,7 +220,7 @@ function Profile() {
         </div>
         <Editprofile />
       </div>
-      <p className='textjustify md:px-20 px-10 my-5 text-lg'>{userDetailes.bio == "" ? "Hello i'm cristiano ronaldo" : userDetailes?.bio}</p>
+      {/* <p className='textjustify md:px-20 px-10 my-5 text-lg'>{userDetailes.bio == "" ? "Hello i'm cristiano ronaldo" : userDetailes?.bio}</p> */}
 
       {/* tabs */}
       <div className='flex justify-center items-center text-xl my-10'>

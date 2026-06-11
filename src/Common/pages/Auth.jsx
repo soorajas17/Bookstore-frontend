@@ -120,62 +120,109 @@ function Auth({ register }) {
 
   return (
     <>
-      <div className='pt-10  w-full h-full bg-[url("https://myultrasoundtutor.com/wp-content/uploads/bg-login.jpg")] flex justify-center items-center flex-col'>
-        <h1 className='text-4xl font-bold'>BOOK STORE</h1>
-        <div className='md:grid grid-cols-3 w-full mt-9'>
-          <div></div>
-          <div className="p-5">
-            <form action="" className='bg-gray-900 p-10 rounded flex justify-center items-center flex-col w-full '>
-              <div style={{ width: "70px", height: "70px", borderRadius: "50%", border: "1px solid white" }} className='flex justify-center items-center text-white'>
-                <FaRegUserCircle className='text-7xl' />
-              </div>
+<div className="min-h-screen pt-12 pb-12 w-full bg-gradient-to-br from-zinc-950 via-black to-zinc-950 flex justify-center items-center relative overflow-hidden">
+  
+  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#6b21a810_0%,transparent_60%)]"></div>
 
-              {register ? <h1 className='text-white text-2xl my-5'>Register</h1> :
-                <h1 className='text-white text-2xl my-5'>Login</h1>}
-
-              {register && <div className='my-3 w-full'>
-                <label htmlFor="" className='text-white my-3'>Username</label>
-                <input value={userDetailes.username} onChange={(e) => setUserDetailes({ ...userDetailes, username: e.target.value })} type="text" placeholder='Enter your username' className='w-full bg-white rounded p-2' />
-              </div>}
-              <div className='my-3 w-full'>
-                <label htmlFor="" className='text-white my-3'>Email</label>
-                <input value={userDetailes.email} onChange={(e) => setUserDetailes({ ...userDetailes, email: e.target.value })} type="text" placeholder='Enter your email' className='w-full bg-white rounded p-2' />
-              </div>
-              <div className='my-3 w-full'>
-                <label htmlFor="" className='text-white my-3'>Password</label>
-                <input value={userDetailes.password} onChange={(e) => setUserDetailes({ ...userDetailes, password: e.target.value })} type="text" placeholder='Enter your password' className='w-full bg-white rounded p-2' />
-              </div>
-              <div className='w-full my-3'>
-                {register ? <button type='button' onClick={handleRegister} className='w-full bg-green-700 p-2 rounded text-white hover:bg-green-800 mb-2'>Register</button> :
-                  <button type='button' onClick={handleLogin} className='w-full bg-green-700 p-2 rounded text-white hover:bg-green-800'>Login</button>}
-              </div>
-
-              {!register && <div>
-                <p className='text-white'>-------------- or --------------</p>
-                <div className="my-3 w-full">
-                  <GoogleLogin
-                    onSuccess={credentialResponse => {
-                      console.log(credentialResponse);
-                      handleGoogleLogin(credentialResponse)
-                    }}
-                    onError={() => {
-                      console.log('Login Failed');
-                    }}
-                  />;
-                </div>
-              </div>}
-
-              <div className="text-white">
-                {register ? <p>Are you a already user? <Link to={"/login"} className='text-blue-400 Underline'>Login</Link> </p> :
-                  <p>Are you a new user? <Link to={"/register"} className='text-blue-400 Underline'>Register</Link> </p>}
-              </div>
-
-            </form>
-          </div>
-          <div></div>
+  <div className="w-full max-w-md px-4"> 
+    
+    <div className="bg-zinc-900 border border-zinc-700 rounded-3xl shadow-2xl shadow-black/80 p-8 md:p-10 backdrop-blur-xl">
+      
+     
+      <div className="flex justify-center mb-6">
+        <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-500 flex items-center justify-center shadow-xl border border-white/10">
+          <FaRegUserCircle className="text-7xl text-white" />
         </div>
       </div>
-    </>
+
+      <h1 className="text-3xl font-bold text-white text-center mb-8 tracking-tight">
+        {register ? "Create New Account" : "Sign In"}
+      </h1>
+
+      <div className="space-y-6">
+        
+        {register && (
+          <div>
+            <label className="text-zinc-400 text-sm mb-2 block">Username</label>
+            <input
+              value={userDetailes.username}
+              onChange={(e) => setUserDetailes({ ...userDetailes, username: e.target.value })}
+              type="text"
+              placeholder="Enter username"
+              className="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-white focus:border-violet-500 outline-none transition-all"
+            />
+          </div>
+        )}
+
+        <div>
+          <label className="text-zinc-400 text-sm mb-2 block">Email Address</label>
+          <input
+            value={userDetailes.email}
+            onChange={(e) => setUserDetailes({ ...userDetailes, email: e.target.value })}
+            type="email"
+            placeholder="you@example.com"
+            className="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-white focus:border-violet-500 outline-none transition-all"
+          />
+        </div>
+
+        <div>
+          <label className="text-zinc-400 text-sm mb-2 block">Password</label>
+          <input
+            value={userDetailes.password}
+            onChange={(e) => setUserDetailes({ ...userDetailes, password: e.target.value })}
+            type="password"
+            placeholder="••••••••"
+            className="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-white focus:border-violet-500 outline-none transition-all"
+          />
+        </div>
+
+        {/* Button */}
+        <button
+          type="button"
+          onClick={register ? handleRegister : handleLogin}
+          className="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 py-4 rounded-2xl text-white font-semibold text-lg shadow-lg shadow-violet-500/40 hover:shadow-xl transition-all duration-300 mt-4"
+        >
+          {register ? "Create Account" : "Sign In"}
+        </button>
+
+        {/* Google Login  */}
+        {!register && (
+          <>
+            <div className="relative my-6">
+              <div className="border-t border-zinc-700"></div>
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-zinc-900 px-6 text-zinc-500 text-sm">OR</span>
+            </div>
+
+            <div className="flex justify-center">
+              <GoogleLogin
+                onSuccess={credentialResponse => {
+                  console.log(credentialResponse);
+                  handleGoogleLogin(credentialResponse);
+                }}
+                onError={() => console.log('Login Failed')}
+              />
+            </div>
+          </>
+        )}
+
+        {/* Toggle Text */}
+        <div className="text-center text-zinc-400 mt-6">
+          {register ? (
+            <p>
+              Already have an account?{" "}
+              <Link to="/login" className="text-violet-400 hover:text-violet-300 font-medium">Sign in</Link>
+            </p>
+          ) : (
+            <p>
+              Don't have an account?{" "}
+              <Link to="/register" className="text-violet-400 hover:text-violet-300 font-medium">Create one</Link>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>    </>
   )
 }
 

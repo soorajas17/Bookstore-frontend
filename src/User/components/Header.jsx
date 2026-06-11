@@ -40,85 +40,156 @@ function Header() {
 
   return (
     < >
-      <div className="p-3 flex justify-between items-center">
-        <div className='flex items-center'>
-          <img style={{ width: "60px", height: "60px" }} src="https://png.pngtree.com/png-vector/20230124/ourlarge/pngtree-flat-design-book-store-png-image_6571347.png" alt="" />
-          <h1 className='text-xl flex md:hidden font-bold'>BOOK STORE</h1>
-        </div>
-        <div className='ms-40'>
-          <h1 className='text-3xl hidden md:flex font-bold'>BOOK STORE</h1>
-        </div>
-        <div className='hidden md:flex items-center'>
-          <FaInstagram className='text-3xl me-3' />
-          <CiTwitter className='text-3xl me-3' />
-          <FaFacebook className='text-3xl me-3' />
+<div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+  {/* Top Bar */}
+  <div className="max-w-[1700px] mx-auto px-6 py-5 flex justify-between items-center">
+    
+    {/* Logo Left */}
+    <div className="flex items-center gap-3">
+      <img 
+        style={{ width: "60px", height: "60px" }} 
+        src="https://png.pngtree.com/png-vector/20230124/ourlarge/pngtree-flat-design-book-store-png-image_6571347.png" 
+        alt="BookStore Logo" 
+      />
+    </div>
 
-          {!token ? <div className='ms-3'>
-            <Link to={"/login"}>
-              <button className='border flex px-4 py-3 border-black rounded items-center'>Login</button>
-            </Link>
-          </div>
-            :
-            <div class=" relative inline-block">
-              <button onClick={() => setDropDownStatus(!dropDownStatus)} class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white/10 px-3 py-2 text-sm font-semibold  inset-ring-1 inset-ring-white/5 hover:bg-white/20">
-                <img style={{ width: '50px', height: '50px' }}
-                  src={userProfile == "" ? "https://tse1.mm.bing.net/th/id/OIP.abQAhRCscD-CSUF_zMSA3AHaHa?w=626&h=626&rs=1&pid=ImgDetMain&o=7&rm=3"
-                    : userProfile.startsWith("https") ? userProfile
-                      :
-                      `${serverURL}/upload/${userProfile}`} alt="" referrerPolicy='no-referrer' />
-              </button>
+    {/* Center Title - Properly Centered */}
+    <div className="hidden md:flex absolute left-1/2 -translate-x-1/2">
+      <h1 className="text-3xl font-bold text-gray-900 tracking-tighter">BOOK STORE</h1>
+    </div>
 
-              {dropDownStatus && <div anchor="bottom end" popover class="absolute z-1 right-0 w-56 origin-top-right rounded-md bg-gray-800 outline-1 -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
-                <div class="py-1">
-                  <Link to={"/profile"}>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Profile</a>
-                  </Link>
-                  <button onClick={handleLogout} type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Sign out</button>
-
-                </div>
-              </div>}
-            </div>}
-
-        </div>
+    {/* Right Side */}
+    <div className="hidden md:flex items-center gap-8">
+      
+      {/* Social Icons - Bigger Size */}
+      <div className="flex items-center gap-6 text-gray-600">
+        <FaInstagram className="text-3xl hover:text-pink-600 transition-all duration-200 hover:scale-110 cursor-pointer" />
+        <CiTwitter className="text-3xl hover:text-blue-500 transition-all duration-200 hover:scale-110 cursor-pointer" />
+        <FaFacebook className="text-3xl hover:text-blue-600 transition-all duration-200 hover:scale-110 cursor-pointer" />
       </div>
 
-      <nav className='bg-gray-900 p-3'>
-        <div className='md:hidden flex justify-between'>
-          <span onClick={() => setShow(!show)}><IoMdMenu className='text-white text-3xl mt-2' /></span>
-          {!token ? <Link to={"/login"}>
-            <button className='border flex px-4 py-3 text-white border-white rounded items-center'>Login</button>
-          </Link>
-            :
-            <div class=" relative inline-block">
-              <button onClick={() => setDropDownStatus(!dropDownStatus)} class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white/10 px-3 py-2 text-sm font-semibold  inset-ring-1 inset-ring-white/5 hover:bg-white/20">
-                <img style={{ width: '50px', height: '50px' }}
-                  src={userProfile == "" ? "https://tse1.mm.bing.net/th/id/OIP.abQAhRCscD-CSUF_zMSA3AHaHa?w=626&h=626&rs=1&pid=ImgDetMain&o=7&rm=3"
-                    : userProfile.startsWith("https") ? userProfile
-                      :
-                      `${serverURL}/upload/${userProfile}`} alt="" referrerPolicy='no-referrer' />
+      {/* Login / Profile */}
+      {!token ? (
+        <Link to="/login">
+          <button className="px-8 py-3 text-base font-semibold border border-gray-800 rounded-2xl hover:bg-gray-900 hover:text-white transition-all duration-300">
+            Login
+          </button>
+        </Link>
+      ) : (
+        <div className="relative">
+          <button 
+            onClick={() => setDropDownStatus(!dropDownStatus)} 
+            className="flex items-center gap-2 p-1 rounded-2xl hover:bg-gray-100 transition-all"
+          >
+            <img 
+              style={{ width: '52px', height: '52px' }}
+              className="rounded-2xl object-cover border border-gray-300"
+              src={
+                userProfile === "" 
+                  ? "https://tse1.mm.bing.net/th/id/OIP.abQAhRCscD-CSUF_zMSA3AHaHa?w=626&h=626&rs=1&pid=ImgDetMain&o=7&rm=3"
+                  : userProfile.startsWith("https") 
+                    ? userProfile 
+                    : `${serverURL}/upload/${userProfile}`
+              } 
+              alt="Profile" 
+              referrerPolicy="no-referrer" 
+            />
+          </button>
 
+          {dropDownStatus && (
+            <div className="absolute right-0 mt-3 w-56 bg-white border border-gray-200 rounded-2xl shadow-xl py-2 z-50">
+              <Link to="/profile">
+                <a className="block px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 rounded-xl mx-1">Profile</a>
+              </Link>
+              <button 
+                onClick={handleLogout} 
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 rounded-xl mx-1"
+              >
+                Sign out
               </button>
-
-              {dropDownStatus && <div anchor="bottom end" popover class="absolute  z-0 right-0 w-56 origin-top-right rounded-md bg-gray-800 outline-1 -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
-                <div class="py-1">
-                  <Link to={"/profile"}>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Profile</a>
-                  </Link>
-                  <button onClick={handleLogout} type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Sign out</button>
-
-                </div>
-              </div>}
-            </div>}
-
+            </div>
+          )}
         </div>
-        <ul className={show ? "md:flex text-white " : "md:flex hidden justify-center text-white gap-10"}>
-          <Link to={"/ "}><li>Home</li></Link>
-          <Link to={"/allbooks"}> <li>Books</li></Link>
-          <Link to={"careers"}><li>Careers</li></Link>
-          <Link to={"contact"}> <li>Contact</li></Link>
-        </ul>
-      </nav>
-    </>
+      )}
+    </div>
+
+    {/* Mobile Right Side */}
+    <div className="md:hidden flex items-center gap-4">
+      {!token ? (
+        <Link to="/login">
+          <button className="px-6 py-2.5 text-sm font-semibold border border-gray-800 rounded-xl hover:bg-gray-900 hover:text-white transition-all">
+            Login
+          </button>
+        </Link>
+      ) : (
+        <div className="relative">
+          <button onClick={() => setDropDownStatus(!dropDownStatus)}>
+            <img 
+              style={{ width: '48px', height: '48px' }}
+              className="rounded-2xl object-cover border border-gray-300"
+              src={
+                userProfile === "" 
+                  ? "https://tse1.mm.bing.net/th/id/OIP.abQAhRCscD-CSUF_zMSA3AHaHa?w=626&h=626&rs=1&pid=ImgDetMain&o=7&rm=3"
+                  : userProfile.startsWith("https") 
+                    ? userProfile 
+                    : `${serverURL}/upload/${userProfile}`
+              } 
+              alt="Profile" 
+            />
+          </button>
+
+          {dropDownStatus && (
+            <div className="absolute right-0 mt-2 w-52 bg-white border border-gray-200 rounded-2xl shadow-xl py-2">
+              <Link to="/profile"><a className="block px-5 py-3 hover:bg-gray-100">Profile</a></Link>
+              <button onClick={handleLogout} className="block w-full text-left px-5 py-3 hover:bg-gray-100">Sign out</button>
+            </div>
+          )}
+        </div>
+      )}
+
+      <span onClick={() => setShow(!show)}>
+        <IoMdMenu className="text-3xl text-gray-700 cursor-pointer" />
+      </span>
+    </div>
+  </div>
+
+{/* Navigation Bar */}
+<nav className="bg-gray-900 border-t border-gray-700">
+  <div className="max-w-[1700px] mx-auto px-6">
+    <ul className={`md:flex justify-center items-center gap-12 py-5 text-gray-300 font-semibold ${show ? 'flex flex-col pb-6' : 'hidden'} md:flex`}>
+      
+      <Link 
+        to="/" 
+        className="hover:text-white transition-all duration-200 py-2 md:py-0 hover:underline underline-offset-8 decoration-violet-500"
+      >
+        Home
+      </Link>
+      
+      <Link 
+        to="/allbooks" 
+        className="hover:text-white transition-all duration-200 py-2 md:py-0 hover:underline underline-offset-8 decoration-violet-500"
+      >
+        Books
+      </Link>
+      
+      <Link 
+        to="/careers" 
+        className="hover:text-white transition-all duration-200 py-2 md:py-0 hover:underline underline-offset-8 decoration-violet-500"
+      >
+        Careers
+      </Link>
+      
+      <Link 
+        to="/contact" 
+        className="hover:text-white transition-all duration-200 py-2 md:py-0 hover:underline underline-offset-8 decoration-violet-500"
+      >
+        Contact
+      </Link>
+
+    </ul>
+  </div>
+</nav></div> 
+ </>
   )
 }
 
